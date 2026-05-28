@@ -1,0 +1,49 @@
+name = "luxe-store-worker"
+main = "src/index.ts"
+compatibility_date = "2024-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "luxe-db"
+database_id   = "35f46853-8fea-4d04-8b90-150bc4da1c3c"
+migrations_dir = "src/lib/migrations"
+
+
+
+[[kv_namespaces]]
+binding    = "CACHE"
+id         = "9db7c34ebc2543b2bcceebea11ae53fa"
+preview_id = "81c7a54258ba48f185e9ba1d0295a96d"
+
+[vars]
+ENVIRONMENT     = "production"
+APP_URL         = "https://luxe-store.pages.dev"
+ALLOWED_ORIGINS = "https://luxe-store.pages.dev"
+
+# Secrets (set with `wrangler secret put`):
+# JWT_SECRET, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
+
+[env.dev]
+name = "luxe-store-worker-dev"
+
+[[env.dev.d1_databases]]
+binding        = "DB"
+database_name  = "luxe-db"
+database_id    = "35f46853-8fea-4d04-8b90-150bc4da1c3c"
+migrations_dir = "src/lib/migrations"
+
+# [[env.dev.r2_buckets]]
+# binding             = "BUCKET"
+# bucket_name         = "luxe-store-assets"
+# preview_bucket_name = "luxe-store-assets-preview"
+
+[[env.dev.kv_namespaces]]
+binding    = "CACHE"
+id         = "9db7c34ebc2543b2bcceebea11ae53fa"
+preview_id = "81c7a54258ba48f185e9ba1d0295a96d"
+
+[env.dev.vars]
+ENVIRONMENT     = "development"
+APP_URL         = "http://localhost:3000"
+ALLOWED_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000"

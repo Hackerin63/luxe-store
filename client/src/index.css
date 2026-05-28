@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #d4a017;
+  --gold-light: #f5c400;
+}
+
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #1a1b26; }
+::-webkit-scrollbar-thumb { background: #d4a017; border-radius: 3px; }
+
+/* Skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #1a1b26 25%, #252636 50%, #1a1b26 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gold-500 hover:bg-gold-400 text-dark-950 font-semibold rounded-full transition-all duration-200 hover:-translate-y-0.5 active:scale-95 text-sm;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/20 hover:border-gold-500/60 text-white font-medium rounded-full transition-all duration-200 hover:-translate-y-0.5 text-sm;
+  }
+  .card-dark {
+    @apply bg-dark-800 border border-white/[0.07] rounded-2xl;
+  }
+  .input-dark {
+    @apply w-full px-4 py-3 bg-dark-900 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-gold-500/60 focus:ring-1 focus:ring-gold-500/30 transition-all text-sm;
+  }
+  .badge-gold {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-400 border border-gold-500/25;
+  }
+}
